@@ -1,0 +1,21 @@
+# Build output
+build*/
+cmake-build-*/
+*.o
+*.obj
+*.exe
+/dpi_engine
+/dpi_simple
+/packet_analyzer
+
+# Generated captures and logs (test_dpi.pcap is kept as a sample)
+*.pcap
+!test_dpi.pcap
+*.pcapng
+*.csv
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+__pycache__/
