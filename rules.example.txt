@@ -1,0 +1,17 @@
+# Example rules file:  ./build/dpi_engine in.pcap out.pcap --rules rules.example.txt
+#
+# <action> <match> <value>
+#   action: block | log | allow        (precedence: allow > block > log)
+#   match:  app | domain | ip
+#
+# domain: "tiktok.com" matches tiktok.com and every subdomain (www.tiktok.com)
+#         but not nottiktok.com. A keyword without a dot ("facebook") matches
+#         any whole label (www.facebook.com, facebook.net).
+# ip:     matches traffic where the address is the source OR the destination.
+
+block  app     YouTube
+block  app     TikTok
+block  domain  facebook.com
+allow  domain  business.facebook.com    # exception to the rule above
+block  ip      192.168.1.50
+log    domain  github.com               # forward, but record in --log-file
